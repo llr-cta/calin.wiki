@@ -2,7 +2,7 @@
 
 ## Enumerations ##
 
-An enumeration such as
+An protobuf enumeration such as
 
     enum EnumType {
       UNKNOWN = 0,
@@ -10,17 +10,17 @@ An enumeration such as
       RUNNING = 2
     };
 
-will produce functions to 
-
-- check whether an integer value represents a valid enumerated value
-- convert integer values to the stringified name of the enumerated value
-- and convert stringified names back to integer values.
-
-These are:
+will produce functions
 
     bool = EnumType_IsValid(value)
     string = EnumType_Name(value)
     [bool, value] = EnumType_Parse(string)
+
+which respectively,
+
+- check whether an integer value represents a valid enumerated value
+- convert integer values to the stringified name of the enumerated value
+- and convert stringified names back to integer values.
 
 Where `bool` is a Python boolean value (`True` or `False`), `value` is an Python integer variable and `string` is a Python string variable. In addition two package or class variables are defined giving the minimum and maximum integer values in the enum.
 
