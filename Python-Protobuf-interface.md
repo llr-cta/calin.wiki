@@ -16,13 +16,13 @@ will produce functions
     string = EnumType_Name(value)
     [bool, value] = EnumType_Parse(string)
 
-which respectively,
+which respectively:
 
-- check whether an integer value represents a valid enumerated value
-- convert integer values to the stringified name of the enumerated value
-- and convert stringified names back to integer values.
+- check whether an integer value represents a valid enumerated value,
+- convert integer values to the stringified name of the enumerated value, and
+- convert stringified names back to integer values.
 
-Where `bool` is a Python boolean value (`True` or `False`), `value` is an Python integer variable and `string` is a Python string variable. In addition two package or class variables are defined giving the minimum and maximum integer values in the enum.
+Where `bool` is a Python boolean value (`True` or `False`), `value` is an Python integer variable and `string` is a Python string variable. In addition two package or class constants are defined giving the minimum and maximum integer values in the enum.
 
     EnumType_MIN
     EnumType_MAX
@@ -46,7 +46,30 @@ For the example given above we would have,
     >>> print(EnumType_Parse('BLAHBLAHBLAH'))
     [False, 0]
 
+If an enum is defined within a *containing* message, rather than in the global space, these functions and constants are part of the containing message (i.e. they are class functions and class variables).
+
 ## Messages ##
+
+Protobuf messages produce Python classes that wrap the underlying C++ code. Messages are all derived from the base class `google.Message` from which they inherit the following member functions:
+
+    m.CopyFrom(m_from)
+    m.MergeFrom(m_from)
+    m.SpaceUsed()
+
+    string = m.DebugString()
+    string = m.ShortDebugString()
+    string = m.GetTypeName()
+    m.Clear()
+    bool = m.IsInitialized()
+    value = m.ByteSize()
+
+    bool = m.ParseFromString(bytes)
+    bool = m.ParsePartialFromString(bytes)
+    bytes = m.SerializeAsString()
+    bytes = m.SerializePartialAsString()
+
+The meanings of these functions can be deduced from the Google [Protobuf documentation site](https://developers.google.com/protocol-buffers/docs/reference/cpp/google.protobuf.message_lite).
+
 ## Message fields ##
 
 ### Singular Numeric, String and Bytes Fields ###
