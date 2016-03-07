@@ -70,9 +70,9 @@ Protobuf messages produce Python classes that wrap the underlying C++ code. Mess
 
 The meanings of these functions can be deduced from the Google [Protobuf documentation site](https://developers.google.com/protocol-buffers/docs/reference/cpp/google.protobuf.message_lite).
 
-## Message fields ##
+### Message fields ###
 
-### Singular Numeric, String and Bytes Fields ###
+#### Singular Numeric, String and Bytes Fields ####
 
 Given a message `m`, a field such as 
 
@@ -86,18 +86,39 @@ will produce the following Python member functions to get, set and clear the fie
 
 where `value` is a Python variable. This applies to protobuf types `bool`, `int32`, `uint32`, `int64`, `uint64`, `float`, `double`, `string` and `bytes`. Protobuf numeric types are converted to equivalent Python types, `string` to a Python UTF string and `byte` to Python byte string.
 
-### Singular Enum Fields ###
+#### Singular Enum Fields ####
 
 An enum field of type `EnumType`, such as
 
     EnumType e = 1;
 
-produces Python member functions to get, set, and clear `f`,
+produces Python member functions to get, set, and clear `e`,
 
-    value = m.f()
-    m.set_f(value)
-    m.clear_f()
+    value = m.e()
+    m.set_e(value)
+    m.clear_e()
 
-In this case value will be an integer type.
+In this case `value` is an integer type.
 
-### Singular Embedded Message Fields ###
+#### Singular Message Fields ####
+
+As in the C++ implementation embedded message fields work differently to the data simple types above. They do not have traditional *setter* functions that take an Message as an input, but rather there is a mutable accessor that returns a proxy that can be use manipulate the sub-message.
+
+Singular message fields such as:
+
+    message SubMessageType {
+      int32 i = 1;
+    }    
+    message MessageType {
+      SubMessageType sm = 1;
+    }
+
+the Python code for the `MessageType` class will have the following member functions:
+
+    bool has_sm()
+    sm_proxy const_sm()
+    sm_proxy mutable_sm()
+    sm_proxy sm()
+    clear_sm()
+
+where `sm_proxy` is a Python *proxy* for the C++ instance of the SubMessageType. The function `has_sm` can be used to test whether the instance of `sm` is set or not.
