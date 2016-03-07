@@ -14,16 +14,18 @@ will produce functions to
 
 - check whether an integer value represents a valid enumerated value
 - convert integer values to the stringified name of the enumerated value
-- and 
+- and convert stringified names back to integer values.
+
+These are:
 
     bool = EnumType_IsValid(value)
     string = EnumType_Name(value)
     [bool, value] = EnumType_Parse(string)
 
-Where `bool` is a Python boolean value (`True` or `False`), `value` is an Python integer variable and `string` is a Python string variable. 
+Where `bool` is a Python boolean value (`True` or `False`), `value` is an Python integer variable and `string` is a Python string variable. In addition two package or class variables are defined giving the minimum and maximum integer values in the enum.
 
-    EnumType_MIN = UNKNOWN;
-    EnumType EnumType_MAX = RUNNING;
+    EnumType_MIN
+    EnumType_MAX
 
 For the example given above we would have,
 
@@ -76,4 +78,3 @@ produces Python member functions to get, set, and clear `f`,
 In this case value will be an integer type.
 
 ### Singular Embedded Message Fields ###
-
