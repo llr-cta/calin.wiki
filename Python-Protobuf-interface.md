@@ -214,7 +214,7 @@ generates the following accessors,
 
 ````python
 m = SimpleMessage()
-var_string = m.vec_s_size()
+var_int = m.vec_s_size()
 var_string = m.vec_s(index)
 m.add_vec_s(var_string)
 m.set_vec_s(index, var_string)
@@ -239,7 +239,7 @@ generates the following accessors,
 
 ````python
 m = SimpleMessage()
-var_bytes = m.vec_b_size()
+var_int = m.vec_b_size()
 var_bytes = m.vec_b(index)
 m.add_vec_b(var_bytes)
 m.set_vec_b(index, var_bytes)
