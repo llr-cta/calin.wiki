@@ -1,4 +1,4 @@
-![calin logo](http://www.github.com/llr-cta/calin/master/assets/calin.svg)
+![calin logo](http://raw.githubusercontent.com/llr-cta/calin/master/assets/calin.png)
 
 Welcome to the calin wiki!
 
