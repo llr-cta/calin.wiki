@@ -4,47 +4,55 @@
 
 An protobuf enumeration such as
 
-    enum EnumType {
-      UNKNOWN = 0,
-      STARTED = 1,
-      RUNNING = 2
-    };
+```` protobuf
+enum EnumType {
+  UNKNOWN = 0,
+  STARTED = 1,
+  RUNNING = 2
+};
+````
 
 will produce functions
 
-    bool = EnumType_IsValid(value)
-    string = EnumType_Name(value)
-    [bool, value] = EnumType_Parse(string)
+```` python
+var_bool = EnumType_IsValid(var_int)
+var_string = EnumType_Name(var_int)
+[var_bool, value] = EnumType_Parse(var_string)
+````
 
 which respectively:
 
-- check whether an integer value represents a valid enumerated value,
+- check whether an integer `var_int` represents a valid enumerated value,
 - convert integer values to the stringified name of the enumerated value, and
 - convert stringified names back to integer values.
 
-Where `bool` is a Python boolean value (`True` or `False`), `value` is an Python integer variable and `string` is a Python string variable. In addition two package or class constants are defined giving the minimum and maximum integer values in the enum.
+Where `var_bool` is a Python boolean value (`True` or `False`), `var_int` is an Python integer variable and `var_string` is a Python string variable. In addition two package or class constants are defined giving the minimum and maximum integer values in the enum.
 
-    EnumType_MIN
-    EnumType_MAX
+```` python
+var_int = EnumType_MIN
+var_int = EnumType_MAX
+````
 
 For the example given above we would have,
 
-    >>> print(EnumType_MIN)
-    0
-    >>> print(EnumType_MAX)
-    2
-    >>> print(EnumType_IsValid(1))
-    True
-    >>> print(EnumType_IsValid(3))
-    False
-    >>> print(EnumType_Name(1))
-    STARTED
-    >>> print(EnumType_Name(3))
-    
-    >>> print(EnumType_Parse('RUNNING'))
-    [True, 2]
-    >>> print(EnumType_Parse('BLAHBLAHBLAH'))
-    [False, 0]
+```` python
+>>> print(EnumType_MIN)
+0
+>>> print(EnumType_MAX)
+2
+>>> print(EnumType_IsValid(1))
+True
+>>> print(EnumType_IsValid(3))
+False
+>>> print(EnumType_Name(1))
+STARTED
+>>> print(EnumType_Name(3))
+
+>>> print(EnumType_Parse('RUNNING'))
+[True, 2]
+>>> print(EnumType_Parse('BLAHBLAHBLAH'))
+[False, 0]
+````
 
 If an enum is defined within a *containing* message, rather than in the global space, these functions and constants are part of the containing message (i.e. they are class functions and class variables).
 
@@ -52,21 +60,22 @@ If an enum is defined within a *containing* message, rather than in the global s
 
 Protobuf messages produce Python classes that wrap the underlying C++ code. Messages are all derived from the base class `google.Message` from which they inherit the following member functions:
 
-    m.CopyFrom(m_from)
-    m.MergeFrom(m_from)
-    m.SpaceUsed()
+```` python
+m.CopyFrom(m_from)
+m.MergeFrom(m_from)
+var_int = m.SpaceUsed()
 
-    string = m.DebugString()
-    string = m.ShortDebugString()
-    string = m.GetTypeName()
-    m.Clear()
-    bool = m.IsInitialized()
-    value = m.ByteSize()
-
-    bool = m.ParseFromString(bytes)
-    bool = m.ParsePartialFromString(bytes)
-    bytes = m.SerializeAsString()
-    bytes = m.SerializePartialAsString()
+var_string = m.DebugString()
+var_string = m.ShortDebugString()
+var_string = m.GetTypeName()
+m.Clear()
+var_bool = m.IsInitialized()
+var_int = m.ByteSize()
+var_bool = m.ParseFromString(var_bytes)
+var_bool = m.ParsePartialFromString(var_bytes)
+var_bytes = m.SerializeAsString()
+var_bytes = m.SerializePartialAsString()
+````
 
 The meanings of these functions can be deduced from the Google [Protobuf documentation site](https://developers.google.com/protocol-buffers/docs/reference/cpp/google.protobuf.message_lite).
 
@@ -90,15 +99,19 @@ where `value` is a Python variable. This applies to protobuf types `bool`, `int3
 
 An enum field of type `EnumType`, such as
 
-    EnumType e = 1;
+```` protobuf
+EnumType e = 1;
+````
 
 produces Python member functions to get, set, and clear `e`,
 
-    value = m.e()
-    m.set_e(value)
-    m.clear_e()
+```` python
+var_int = m.e()
+m.set_e(var_int)
+m.clear_e()
+````
 
-In this case `value` is an integer type.
+In this case `var_int` is an integer type.
 
 #### Singular Message Fields ####
 
@@ -106,19 +119,23 @@ As in the C++ implementation embedded message fields work differently to the dat
 
 Singular message fields such as:
 
-    message SubMessageType {
-      int32 i = 1;
-    }    
-    message MessageType {
-      SubMessageType sm = 1;
-    }
+```` protobuf
+message SubMessageType {
+  int32 i = 1;
+}    
+message MessageType {
+  SubMessageType sm = 1;
+}
+````
 
 the Python code for the `MessageType` class will have the following member functions:
 
-    bool has_sm()
-    sm_proxy const_sm()
-    sm_proxy mutable_sm()
-    sm_proxy sm()
-    clear_sm()
+```` python
+bool has_sm()
+var_proxy const_sm()
+var_proxy mutable_sm()
+var_proxy sm()
+clear_sm()
+````
 
-where `sm_proxy` is a Python *proxy* for the C++ instance of the SubMessageType. The function `has_sm` can be used to test whether the instance of `sm` is set or not.
+where `var_proxy` is a Python *proxy* for the C++ instance of the SubMessageType. The function `has_sm()` can be used to test whether the field `sm` is set or not.
