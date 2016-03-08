@@ -85,15 +85,18 @@ Access to each field in the Protobuf message is given by Python class member fun
 
 #### Singular Numeric, String and Bytes Fields ####
 
-Given a message `m`, a field such as 
+A message with a simple singular numeric or string field, such as
 
 ```` protobuf
-int32 i = 1;
+message SimpleMessage {
+  int32 i = 1;
+}
 ````
 
 will produce the following Python member functions to get, set and clear the field `i`:
 
 ```` python
+m = SimpleMessage()
 var_int = m.i()
 m.set_i(var_int)
 m.clear_i()
@@ -103,7 +106,7 @@ where `var_int` is a Python variable. The correspondence between Protobuf and Py
 
 | Protobuf type                     | Python 3 type |
 | ---                               | ---           |
-| bool                              | bool          | 
+| bool                              | bool          |
 | uint32, sint32, fixed32, sfixed32 | int           |
 | uint64, sint64, fixed64, sfixed64 | int           |
 | float                             | float         |
