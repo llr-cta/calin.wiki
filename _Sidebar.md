@@ -1,4 +1,4 @@
-* [calin wiki home](calin wiki home)
+* [Home](Home)
 * [Python Protobuf interface](Python Protobuf interface)
   * [Packages](Python Protobuf interface#packages)
   * [Enums](Python Protobuf interface#enumerations)
