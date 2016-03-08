@@ -85,15 +85,29 @@ The meanings of these functions can be deduced from the Google [Protobuf documen
 
 Given a message `m`, a field such as 
 
-    int32 f = 1;
+```` protobuf
+int32 i = 1;
+````
 
-will produce the following Python member functions to get, set and clear the field `f`:
+will produce the following Python member functions to get, set and clear the field `i`:
 
-    value = m.f()
-    m.set_f(value)
-    m.clear_f()
+```` python
+var_int = m.i()
+m.set_i(var_int)
+m.clear_i()
+````
 
-where `value` is a Python variable. This applies to protobuf types `bool`, `int32`, `uint32`, `int64`, `uint64`, `float`, `double`, `string` and `bytes`. Protobuf numeric types are converted to equivalent Python types, `string` to a Python UTF string and `byte` to Python byte string.
+where `var_int` is a Python variable. This applies to protobuf types `bool`, `int32`, `uint32`, `int64`, `uint64`, `float`, `double`, `string` and `bytes`. Protobuf numeric types are converted to equivalent Python types, `string` to a Python UTF string and `byte` to Python byte string. The correspondence between Protobuf and Python types is given in the table below
+
+| Protobuf type                     | Python 3 type |
+| ---                               | ---           |
+| bool                              | bool          | 
+| uint32, sint32, fixed32, sfixed32 | int           |
+| uint64, sint64, fixed64, sfixed64 | int           |
+| float                             | float         |
+| double                            | float         |
+| string                            | str           |
+| bytes                             | bytes         |
 
 #### Singular Enum Fields ####
 
@@ -132,10 +146,10 @@ the Python code for the `MessageType` class will have the following member funct
 
 ```` python
 bool has_sm()
-var_proxy const_sm()
-var_proxy mutable_sm()
-var_proxy sm()
+var_proxy = m.const_sm()
+var_proxy = m.mutable_sm()
+var_proxy = m.sm()
 clear_sm()
 ````
 
-where `var_proxy` is a Python *proxy* for the C++ instance of the SubMessageType. The function `has_sm()` can be used to test whether the field `sm` is set or not.
+where `var_proxy` is a Python *proxy* for the C++ instance of the SubMessageType. The function `m.has_sm()` can be used to test whether the field `sm` is set within `m` or not. The function `clear_sm()` clears any instance of `sm` in `m`. The other three functions provide access to the sub-field.  
