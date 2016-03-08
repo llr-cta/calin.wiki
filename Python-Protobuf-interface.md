@@ -81,6 +81,8 @@ The meanings of these functions can be deduced from the Google [Protobuf documen
 
 ### Message fields ###
 
+Access to each field in the Protobuf message is given by Python class member functions that are generated automatically from the definition of the message. The specific Python functions produced depend on the type of field, as described in the sections below. The names of the functions are all based on the name of the field in the `.proto` definition; for example a `repeated` field named `telescopes` will have a field `telescopes_size()` which gives the number of entries in the repeated field.
+
 #### Singular Numeric, String and Bytes Fields ####
 
 Given a message `m`, a field such as 
@@ -149,7 +151,41 @@ var_bool has_sm()
 var_proxy = m.const_sm()
 var_proxy = m.mutable_sm()
 var_proxy = m.sm()
-clear_sm()
+m.clear_sm()
 ````
 
-where `var_proxy` is a Python *proxy* for the C++ instance of the SubMessageType. The function `m.has_sm()` can be used to test whether the field `sm` is set within `m` or not. The function `clear_sm()` clears any instance of `sm` in `m`. The other three functions provide access to the sub-field.  
+where `var_proxy` is a Python *proxy* for the C++ instance of the SubMessageType. The function `m.has_sm()` can be used to test whether the field `sm` is set within `m` or not. The function `m.clear_sm()` clears any instance of `sm` in `m`. The other three functions provide access to the sub-field. Of these the recommended accessor is the simple function `m.sm()` which provides read and write access to the sub-message. The function `m.const_sm()` is intended to provide read-only access to the sub-field but unfortunately this is not enforced by SWIG/Python and hence the user is not forbidden from invoking non-const functions on `var_proxy` - the consequences of doing so on the underlying C++ implementation could be unfortunate, and hence use of **the const functions are not recommended** and they may be removed. The function `m.mutable_sm()` is equivalent to `m.sm()`.
+
+#### Repeated Numeric and String Fields ####
+
+A Protobuf field such as,
+
+```` protobuf
+repeated int32 vec_i = 1;
+````
+
+can be accessed from Python using the following functions:
+
+```` python
+var_int = m.vec_i_size()
+var_int = m.vec_i(index)
+m.add_vec_i(var_int)
+m.set_vec_i(index, var_int)
+array_int = m.vec_i()
+m.set_vec_i(array_int)
+m.clear_vec_i()
+````
+
+- `m.vec_i_size` returns the number of the items in the repeated field
+- `m.vec_i(index)` returns the element referred to by `index`. An assertion is thrown if `index` is not in the range of `-m.vec_i_size()` <= `index` < `m.vec_i_size()`.
+- `m.add_vec_i(var_int)` appends the value of `var_int` to the field
+- `m.set_vec_i(index, var_int)` sets the value of the element referred to by `index` to `var_int`. An assertion is thrown if `index` is not in the range of `-m.vec_i_size()` <= `index` < `m.vec_i_size()`.
+- `m.vec_i()` returns a numpy array of all elements.
+- `m.set_vec_i(array_int)` clears any existing elements in the vector and adds all those in `array_int` which must be a numpy array or a list.
+- `m.clear_vec_i()` clears all elements in the vector.
+
+#### Repeated Bytes Fields ####
+
+#### Repeated Enum Fields ####
+
+#### Repeated Message Fields ####
