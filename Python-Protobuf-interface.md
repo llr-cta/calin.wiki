@@ -145,7 +145,7 @@ message MessageType {
 the Python code for the `MessageType` class will have the following member functions:
 
 ```` python
-bool has_sm()
+var_bool has_sm()
 var_proxy = m.const_sm()
 var_proxy = m.mutable_sm()
 var_proxy = m.sm()
