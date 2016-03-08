@@ -97,7 +97,7 @@ m.set_i(var_int)
 m.clear_i()
 ````
 
-where `var_int` is a Python variable. This applies to protobuf types `bool`, `int32`, `uint32`, `int64`, `uint64`, `float`, `double`, `string` and `bytes`. Protobuf numeric types are converted to equivalent Python types, `string` to a Python UTF string and `byte` to Python byte string. The correspondence between Protobuf and Python types is given in the table below
+where `var_int` is a Python variable. The correspondence between Protobuf and Python types is given in the table below:
 
 | Protobuf type                     | Python 3 type |
 | ---                               | ---           |
