@@ -4,7 +4,7 @@
 
 An protobuf enumeration such as
 
-```` protobuf
+````protobuf
 enum EnumType {
   UNKNOWN = 0,
   STARTED = 1,
@@ -14,7 +14,7 @@ enum EnumType {
 
 will produce functions
 
-```` python3
+````python
 var_bool = EnumType_IsValid(var_int)
 var_string = EnumType_Name(var_int)
 [var_bool, value] = EnumType_Parse(var_string)
@@ -28,14 +28,14 @@ which respectively:
 
 Where `var_bool` is a Python boolean value (`True` or `False`), `var_int` is an Python integer variable and `var_string` is a Python string variable. In addition two package or class constants are defined giving the minimum and maximum integer values in the enum.
 
-```` python3
+````python
 var_int = EnumType_MIN
 var_int = EnumType_MAX
 ````
 
 For the example given above we would have,
 
-```` python3
+````python
 >>> print(EnumType_MIN)
 0
 >>> print(EnumType_MAX)
@@ -60,7 +60,7 @@ If an enum is defined within a *containing* message, rather than in the global s
 
 Protobuf messages produce Python classes that wrap the underlying C++ code. Messages are all derived from the base class `google.Message` from which they inherit the following member functions:
 
-```` python3
+````python
 m.CopyFrom(m_from)
 m.MergeFrom(m_from)
 var_int = m.SpaceUsed()
@@ -87,7 +87,7 @@ Access to each field in the Protobuf message is given by Python class member fun
 
 A message with a simple singular numeric or string field, such as
 
-```` protobuf
+````protobuf
 message SimpleMessage {
   int32 i = 1;
 }
@@ -95,7 +95,7 @@ message SimpleMessage {
 
 will produce the following Python member functions to get, set and clear the field `i`:
 
-```` python3
+````python
 m = SimpleMessage()
 var_int = m.i()
 m.set_i(var_int)
@@ -118,7 +118,7 @@ where `var_int` is a Python variable. The correspondence between Protobuf and Py
 
 A message with an enum field of type `EnumType`, such as
 
-```` protobuf
+````protobuf
 message SimpleMessage {
   EnumType e = 1;
 }
@@ -126,7 +126,7 @@ message SimpleMessage {
 
 produces Python member functions to get, set, and clear `e`,
 
-```` python3
+````python
 m = SimpleMessage()
 var_int = m.e()
 m.set_e(var_int)
@@ -141,7 +141,7 @@ As in the C++ implementation embedded message fields work differently to the dat
 
 For singular message fields such as:
 
-```` protobuf
+````protobuf
 message SubMessage {
   int32 i = 1;
 }    
@@ -152,7 +152,7 @@ message SimpleMessage {
 
 the Python code for the `SimpleMessage` class will have the following member functions:
 
-```` python3
+````python
 m = SimpleMessage()
 var_bool = m.has_sm()
 var_proxy = m.const_sm()
@@ -163,7 +163,7 @@ m.clear_sm()
 
 where `var_proxy` is a Python SWIG *proxy* for the C++ instance of the SubMessageType. This proxy can be used to access the fields of the sub message, for example the value of `i` can be accessed as follows,
 
-```` python3
+````python
 var_int = sm.i()
 ````
 
@@ -173,13 +173,16 @@ The function `m.has_sm()` can be used to test whether the field `sm` is set with
 
 A Protobuf field such as,
 
-```` protobuf
-repeated int32 vec_i = 1;
+````protobuf
+message SimpleMessage {
+  repeated int32 vec_i = 1;
+}
 ````
 
 can be accessed from Python using the following functions:
 
-```` python3
+````python
+m = SimpleMessage()
 var_int = m.vec_i_size()
 var_int = m.vec_i(index)
 m.add_vec_i(var_int)
@@ -199,9 +202,49 @@ m.clear_vec_i()
 
 #### Repeated String Fields ####
 
+A repeated string field produces the same set of functions as for numeric fields. For example a message,
 
+````protobuf
+message SimpleMessage {
+  repeated string vec_s = 1;
+}
+````
+
+generates the following accessors,
+
+````python
+m = SimpleMessage()
+var_string = m.vec_s_size()
+var_string = m.vec_s(index)
+m.add_vec_s(var_string)
+m.set_vec_s(index, var_string)
+list_string = m.vec_s()
+m.set_vec_s(list_string)
+m.clear_vec_s()
+````
+
+The only difference between them and the numeric accessors described in the previous secton is that `m.vec_s()` returns a `list` of `str` (since there is no numpy array type for strings).
 
 #### Repeated Bytes Fields ####
+
+A repeated bytes field produces the same set of functions as for numeric fields and string fields, apart from the array/list accessors which are not generated in the present implementation.
+
+````protobuf
+message SimpleMessage {
+  repeated bytes vec_b = 1;
+}
+````
+
+generates the following accessors,
+
+````python
+m = SimpleMessage()
+var_bytes = m.vec_b_size()
+var_bytes = m.vec_b(index)
+m.add_vec_b(var_bytes)
+m.set_vec_b(index, var_bytes)
+m.clear_vec_b()
+````
 
 #### Repeated Enum Fields ####
 
