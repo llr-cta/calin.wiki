@@ -1,3 +1,8 @@
 * [calin wiki home](calin wiki home)
 * [Python Protobuf interface](Python Protobuf interface)
+  * [Packages](Python Protobuf interface#Packages)
   * [Enums](Python Protobuf interface#Enumerations)
+  * [Messages](Python Protobuf interface#Messages)
+  * [Singular POD fields](Python Protobuf interface#Singular Numeric, String and Bytes Fields)
+  * [Singular Enum fields](Python Protobuf interface#Singular Enum Fields)
+  * [Singular Message fields](Python Protobuf interface#Singular Message Fields)
