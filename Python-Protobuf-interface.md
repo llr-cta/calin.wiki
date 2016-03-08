@@ -14,7 +14,7 @@ enum EnumType {
 
 will produce functions
 
-```` python
+```` python3
 var_bool = EnumType_IsValid(var_int)
 var_string = EnumType_Name(var_int)
 [var_bool, value] = EnumType_Parse(var_string)
@@ -28,14 +28,14 @@ which respectively:
 
 Where `var_bool` is a Python boolean value (`True` or `False`), `var_int` is an Python integer variable and `var_string` is a Python string variable. In addition two package or class constants are defined giving the minimum and maximum integer values in the enum.
 
-```` python
+```` python3
 var_int = EnumType_MIN
 var_int = EnumType_MAX
 ````
 
 For the example given above we would have,
 
-```` python
+```` python3
 >>> print(EnumType_MIN)
 0
 >>> print(EnumType_MAX)
@@ -60,7 +60,7 @@ If an enum is defined within a *containing* message, rather than in the global s
 
 Protobuf messages produce Python classes that wrap the underlying C++ code. Messages are all derived from the base class `google.Message` from which they inherit the following member functions:
 
-```` python
+```` python3
 m.CopyFrom(m_from)
 m.MergeFrom(m_from)
 var_int = m.SpaceUsed()
@@ -95,7 +95,7 @@ message SimpleMessage {
 
 will produce the following Python member functions to get, set and clear the field `i`:
 
-```` python
+```` python3
 m = SimpleMessage()
 var_int = m.i()
 m.set_i(var_int)
@@ -116,15 +116,18 @@ where `var_int` is a Python variable. The correspondence between Protobuf and Py
 
 #### Singular Enum Fields ####
 
-An enum field of type `EnumType`, such as
+A message with an enum field of type `EnumType`, such as
 
 ```` protobuf
-EnumType e = 1;
+message SimpleMessage {
+  EnumType e = 1;
+}
 ````
 
 produces Python member functions to get, set, and clear `e`,
 
-```` python
+```` python3
+m = SimpleMessage()
 var_int = m.e()
 m.set_e(var_int)
 m.clear_e()
@@ -136,30 +139,37 @@ In this case `var_int` is an integer type.
 
 As in the C++ implementation embedded message fields work differently to the data simple types above. They do not have traditional *setter* functions that take an Message as an input, but rather there is a mutable accessor that returns a proxy that can be use manipulate the sub-message.
 
-Singular message fields such as:
+For singular message fields such as:
 
 ```` protobuf
-message SubMessageType {
+message SubMessage {
   int32 i = 1;
 }    
-message MessageType {
+message SimpleMessage {
   SubMessageType sm = 1;
 }
 ````
 
-the Python code for the `MessageType` class will have the following member functions:
+the Python code for the `SimpleMessage` class will have the following member functions:
 
-```` python
-var_bool has_sm()
+```` python3
+m = SimpleMessage()
+var_bool = m.has_sm()
 var_proxy = m.const_sm()
 var_proxy = m.mutable_sm()
 var_proxy = m.sm()
 m.clear_sm()
 ````
 
-where `var_proxy` is a Python *proxy* for the C++ instance of the SubMessageType. The function `m.has_sm()` can be used to test whether the field `sm` is set within `m` or not. The function `m.clear_sm()` clears any instance of `sm` in `m`. The other three functions provide access to the sub-field. Of these the recommended accessor is the simple function `m.sm()` which provides read and write access to the sub-message. The function `m.const_sm()` is intended to provide read-only access to the sub-field but unfortunately this is not enforced by SWIG/Python and hence the user is not forbidden from invoking non-const functions on `var_proxy` - the consequences of doing so on the underlying C++ implementation could be unfortunate, and hence use of **the const functions are not recommended** and they may be removed. The function `m.mutable_sm()` is equivalent to `m.sm()`.
+where `var_proxy` is a Python SWIG *proxy* for the C++ instance of the SubMessageType. This proxy can be used to access the fields of the sub message, for example the value of `i` can be accessed as follows,
 
-#### Repeated Numeric and String Fields ####
+```` python3
+var_int = sm.i()
+````
+
+The function `m.has_sm()` can be used to test whether the field `sm` is set within `m` or not. The function `m.clear_sm()` clears any instance of `sm` in `m`. The other three functions provide access to the sub-field. Of these the recommended accessor is the simple function `m.sm()` which provides read and write access to the sub-message. The function `m.const_sm()` is intended to provide read-only access to the sub-field but unfortunately this is not enforced by SWIG/Python and hence the user is not forbidden from invoking non-const functions on `var_proxy` - the consequences of doing so on the underlying C++ implementation could be unfortunate, and hence use of **the const functions are not recommended** and they may be removed. The function `m.mutable_sm()` is equivalent to `m.sm()`.
+
+#### Repeated Numeric Fields ####
 
 A Protobuf field such as,
 
@@ -169,7 +179,7 @@ repeated int32 vec_i = 1;
 
 can be accessed from Python using the following functions:
 
-```` python
+```` python3
 var_int = m.vec_i_size()
 var_int = m.vec_i(index)
 m.add_vec_i(var_int)
@@ -186,6 +196,10 @@ m.clear_vec_i()
 - `m.vec_i()` returns a numpy array of all elements.
 - `m.set_vec_i(array_int)` clears any existing elements in the vector and adds all those in `array_int` which must be a numpy array or a list.
 - `m.clear_vec_i()` clears all elements in the vector.
+
+#### Repeated String Fields ####
+
+
 
 #### Repeated Bytes Fields ####
 
