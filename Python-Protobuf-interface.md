@@ -188,6 +188,8 @@ var_int = m.vec_i(index)
 m.add_vec_i(var_int)
 m.set_vec_i(index, var_int)
 array_int = m.vec_i()
+array_int = m.vec_i_copy()
+array_int = m.vec_i_view()
 m.set_vec_i(array_int)
 m.clear_vec_i()
 ````
@@ -196,7 +198,9 @@ m.clear_vec_i()
 - `m.vec_i(index)` returns the element referred to by `index`. An assertion is thrown if `index` is not in the range of `-m.vec_i_size()` <= `index` < `m.vec_i_size()`.
 - `m.add_vec_i(var_int)` appends the value of `var_int` to the field
 - `m.set_vec_i(index, var_int)` sets the value of the element referred to by `index` to `var_int`. An assertion is thrown if `index` is not in the range of `-m.vec_i_size()` <= `index` < `m.vec_i_size()`.
-- `m.vec_i()` returns a numpy array of all elements.
+- `m.vec_i()` returns a numpy array with a copy of all elements. This is identical to `m.vec_i_copy()` below.
+- `m.vec_i_copy()` returns a numpy array with a copy of all elements.
+- `m.vec_i_view()` returns a numpy array that gives direct access to the elements in protobuf without copying. Faster than `m.vec_i_copy()` but may pose problems if the protobuf is deleted while the array is still in use.
 - `m.set_vec_i(array_int)` clears any existing elements in the vector and adds all those in `array_int` which must be a numpy array or a list.
 - `m.clear_vec_i()` clears all elements in the vector.
 
