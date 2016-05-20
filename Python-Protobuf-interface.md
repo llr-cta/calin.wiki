@@ -264,6 +264,8 @@ message SimpleMessage {
 
 #### Repeated Message Fields ####
 
+A repeated sub-message results in single element and vector accessors and setters, and functions to clear and append to the list. For example, the following message,
+
 ````protobuf
 message SubMessage {
   int32 i = 1;
@@ -271,4 +273,21 @@ message SubMessage {
 message SimpleMessage {
   repeated SubMessage vec_sm = 1;
 }
+````
+
+produces a set of pythion functions
+
+````python
+m = SimpleMessage()
+var_int = m.vec_sm_size()
+var_proxy = m.vec_sm(index)
+var_proxy = m.mutable_vec_sm(index)
+var_proxy = m.const_vec_sm(index)
+m.add_vec_sm(var_proxy)
+m.set_vec_sm(index, var_proxy)
+list_proxy = m.vec_sm()
+list_proxy = m.mutable_vec_sm()
+list_proxy = m.const_vec_sm()
+m.set_vec_sm(list_proxy)
+m.clear_vec_sm()
 ````
