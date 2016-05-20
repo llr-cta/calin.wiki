@@ -11,4 +11,3 @@
   * [Repeated Bytes Fields](Python Protobuf interface#repeated-bytes-fields)
   * [Repeated Enum Fields](Python Protobuf interface#repeated-enum-fields)
   * [Repeated Message Fields](Python Protobuf interface#repeated-message-fields)
-
