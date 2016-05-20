@@ -275,7 +275,7 @@ message SimpleMessage {
 }
 ````
 
-produces a set of pythion functions
+produces a set of Python functions
 
 ````python
 m = SimpleMessage()
