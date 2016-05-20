@@ -150,7 +150,7 @@ message SubMessage {
   int32 i = 1;
 }    
 message SimpleMessage {
-  SubMessageType sm = 1;
+  SubMessage sm = 1;
 }
 ````
 
@@ -165,7 +165,7 @@ var_proxy = m.sm()
 m.clear_sm()
 ````
 
-where `var_proxy` is a Python SWIG *proxy* for the C++ instance of the SubMessageType. This proxy can be used to access the fields of the sub message, for example the value of `i` can be accessed as follows,
+where `var_proxy` is a Python SWIG *proxy* for the C++ instance of the SubMessage. This proxy can be used to access the fields of the sub message, for example the value of `i` can be accessed as follows,
 
 ````python
 var_int = sm.i()
@@ -256,4 +256,19 @@ m.clear_vec_b()
 
 #### Repeated Enum Fields ####
 
+````protobuf
+message SimpleMessage {
+  repeated EnumType vec_e = 1;
+}
+````
+
 #### Repeated Message Fields ####
+
+````protobuf
+message SubMessage {
+  int32 i = 1;
+}    
+message SimpleMessage {
+  repeated SubMessage vec_sm = 1;
+}
+````
