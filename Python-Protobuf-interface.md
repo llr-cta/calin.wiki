@@ -87,6 +87,16 @@ The meanings of these functions can be deduced from the Google [Protobuf documen
 
 Access to each field in the Protobuf message is given by Python class member functions that are generated automatically from the definition of the message. The specific Python functions produced depend on the type of field, as described in the sections below. The names of the functions are all based on the name of the field in the `.proto` definition; for example a `repeated` field named `telescopes` will have a field `telescopes_size()` which gives the number of entries in the repeated field.
 
+All fields have accessors, setters and functions to clear the data in the field. Functions also provide access to the description and units of the field, if they are defined in the `.proto` file. For all fields the following functions are provided (assuming the field is named `f`):
+
+````python
+m.clear_f()
+m.f_desc()
+m.f_units()
+````
+
+The `clear_f` function clears the value in the field; 'f_desc' returns the description string from the `.proto` file, if it is defined, or `None` if not. `f_units` does the same thing for the units string from the `.proto` file.
+
 #### Singular Numeric, String and Bytes Fields ####
 
 A message with a simple singular numeric or string field, such as
@@ -104,6 +114,8 @@ m = SimpleMessage()
 var_int = m.i()
 m.set_i(var_int)
 m.clear_i()
+m.i_desc()
+m.i_units()
 ````
 
 where `var_int` is a Python variable. The correspondence between Protobuf and Python types is given in the table below:
@@ -135,6 +147,8 @@ m = SimpleMessage()
 var_int = m.e()
 m.set_e(var_int)
 m.clear_e()
+m.e_desc()
+m.e_units()
 ````
 
 In this case `var_int` is an integer type.
@@ -163,6 +177,8 @@ var_proxy = m.const_sm()
 var_proxy = m.mutable_sm()
 var_proxy = m.sm()
 m.clear_sm()
+m.sm_desc()
+m.sm_units()
 ````
 
 where `var_proxy` is a Python SWIG *proxy* for the C++ instance of the SubMessage. This proxy can be used to access the fields of the sub message, for example the value of `i` can be accessed as follows,
@@ -196,6 +212,8 @@ array_int = m.vec_i_copy()
 array_int = m.vec_i_view()
 m.set_vec_i(array_int)
 m.clear_vec_i()
+m.vec_i_desc()
+m.vec_i_units()
 ````
 
 - `m.vec_i_size` returns the number of the items in the repeated field
@@ -229,6 +247,8 @@ m.set_vec_s(index, var_string)
 list_string = m.vec_s()
 m.set_vec_s(list_string)
 m.clear_vec_s()
+m.vec_s_desc()
+m.vec_s_units()
 ````
 
 The only difference between them and the numeric accessors described in the previous secton is that `m.vec_s()` returns a `list` of `str` (since there is no numpy array type for strings).
@@ -252,6 +272,8 @@ var_bytes = m.vec_b(index)
 m.add_vec_b(var_bytes)
 m.set_vec_b(index, var_bytes)
 m.clear_vec_b()
+m.vec_b_desc()
+m.vec_b_units()
 ````
 
 #### Repeated Enum Fields ####
@@ -290,4 +312,6 @@ list_proxy = m.mutable_vec_sm()
 list_proxy = m.const_vec_sm()
 m.set_vec_sm(list_proxy)
 m.clear_vec_sm()
+m.vec_sm_desc()
+m.vec_sm_units()
 ````
