@@ -83,6 +83,15 @@ var_bytes = m.SerializePartialAsString()
 
 The meanings of these functions can be deduced from the Google [Protobuf documentation site](https://developers.google.com/protocol-buffers/docs/reference/cpp/google.protobuf.message_lite).
 
+Two additional functions are supplied that provide a convenient interface with the [protobuf to JSON converter](https://developers.google.com/protocol-buffers/docs/proto3#json). These are:
+
+````python
+var_bool = m.ParseFromJSON(var_str, ignore_unknown_fields=False)
+var_str = m.SerializeAsJSON(include_empty_fields=False)
+````
+
+The first function, `ParseFromJSON`, parses a JSON message in `var_str` into the protobuf. The optional parameters `ignore_unknown_fields` instructs the parser to ignore any unknown fields in the JSON message. Missing fields are set to their default values. The second function, `SerializeAsJSON`, does the reverse, converting the protobuf to a JSON message and returning it. The optional parameter `include_empty_fields` instructs the converter to emit even empty (singular) fields, i.e. those that have their default values, which are usually suppressed. See the [protobuf JSON docuentation](https://developers.google.com/protocol-buffers/docs/proto3#json) for more details.
+
 ### Message fields ###
 
 Access to each field in the Protobuf message is given by Python class member functions that are generated automatically from the definition of the message. The specific Python functions produced depend on the type of field, as described in the sections below. The names of the functions are all based on the name of the field in the `.proto` definition; for example a `repeated` field named `telescopes` will have a field `telescopes_size()` which gives the number of entries in the repeated field.
