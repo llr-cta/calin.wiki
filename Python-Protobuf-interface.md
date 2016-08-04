@@ -90,7 +90,7 @@ var_bool = m.ParseFromJSON(var_string, ignore_unknown_fields=False)
 var_string = m.SerializeAsJSON(include_empty_fields=False)
 ````
 
-The first function, `ParseFromJSON`, parses a JSON message in `var_string` into the protobuf. The optional parameters `ignore_unknown_fields` instructs the parser to ignore any unknown fields in the JSON message. Missing fields are set to their default values. The second function, `SerializeAsJSON`, does the reverse, converting the protobuf to a JSON message and returning it. The optional parameter `include_empty_fields` instructs the converter to emit even empty (singular) fields, i.e. those that have their default values, which are usually suppressed. See the [protobuf JSON docuentation](https://developers.google.com/protocol-buffers/docs/proto3#json) for more details.
+The first function, `ParseFromJSON`, parses a JSON message in `var_string` into the protobuf. The optional parameters `ignore_unknown_fields` instructs the parser to ignore any unknown fields in the JSON message. Missing fields are set to their default values. The second function, `SerializeAsJSON`, does the reverse, converting the protobuf to a JSON message and returning it. The optional parameter `include_empty_fields` instructs the converter to emit even empty (singular) fields, i.e. those that have their default values, which are usually suppressed. See the [protobuf JSON documentation](https://developers.google.com/protocol-buffers/docs/proto3#json) for more details.
 
 ### Message fields ###
 
@@ -260,7 +260,7 @@ m.vec_s_desc()
 m.vec_s_units()
 ````
 
-The only difference between them and the numeric accessors described in the previous secton is that `m.vec_s()` returns a `list` of `str` (since there is no numpy array type for strings).
+The only difference between them and the numeric accessors described in the previous section is that `m.vec_s()` returns a `list` of `str` (since there is no numpy array type for strings).
 
 #### Repeated Bytes Fields ####
 
