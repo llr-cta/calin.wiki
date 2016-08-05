@@ -193,7 +193,10 @@ m.sm_units()
 where `var_proxy` is a Python SWIG *proxy* for the C++ instance of the SubMessage. This proxy can be used to access the fields of the sub message, for example the value of `i` can be accessed as follows,
 
 ````python
-sm = m.sm() # Here either: (1) the existing sub-message is accessed or (2) an empty one is created
+# When accessing sm below, either: 
+# (1) an existing sub-message is accessed or
+# (2) a new, empty one is allocated and accessed
+sm = m.sm() 
 var_int = sm.i()
 ````
 
