@@ -1,5 +1,5 @@
 * [Home](Home)
-* [Installation](Installation)
+* [Installing calin](Installation)
 * [Python Protobuf interface](Python Protobuf interface)
   * [Packages](Python Protobuf interface#packages)
   * [Enums](Python Protobuf interface#enumerations)
