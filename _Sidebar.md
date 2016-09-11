@@ -1,4 +1,5 @@
 * [Home](Home)
+* [Installation](Installation)
 * [Python Protobuf interface](Python Protobuf interface)
   * [Packages](Python Protobuf interface#packages)
   * [Enums](Python Protobuf interface#enumerations)
