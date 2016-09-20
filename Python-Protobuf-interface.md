@@ -65,8 +65,10 @@ If an enum is defined within a *containing* message, rather than in the global s
 Protobuf messages produce Python classes that wrap the underlying C++ code. Messages are all derived from the base class `google.Message` from which they inherit the following member functions:
 
 ````python
-m.CopyFrom(m_from)
-m.MergeFrom(m_from)
+m_new = m.New()           # m_new is new empty message of same type as m
+m_new = m.Clone()         # m_new is a clone (copy) m
+m.CopyFrom(m_from)        # m is cleared and overwritten with those from m_from
+m.MergeFrom(m_from)       # fields from m_from are merged into m
 var_int = m.SpaceUsed()
 
 var_string = m.DebugString()
