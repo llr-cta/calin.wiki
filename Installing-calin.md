@@ -1,8 +1,8 @@
-As with many things in life, there are two ways to start using *calin* on your machine : the easy way, and the hard way. The easy way is to install a pre-built image that runs under [Docker](https://www.docker.com/), a containerisation (or light-weight virtualisation) platform. The *calin* Docker image contains all the libraries that it needs to run, so installation is as easy as (installing Docker on your system)[https://www.docker.com/products/docker] (Linux, Mac, Windows) then downloading (or "pull"ing) the *calin* image.
+As with many things in life, there is more than one way to start using *calin* on your machine : the easy way, and the hard way. The easy way is to install a pre-built image that runs under [Docker](https://www.docker.com/), a containerisation (or light-weight virtualisation) platform. The *calin* Docker image contains all the libraries that it needs to run, so installation is as easy as (installing Docker on your system)[https://www.docker.com/products/docker] (Linux, Mac, Windows) then downloading (or "pull"ing) the *calin* image.
 
 The hard way to do the installation is to get the *calin* source code from github and compile it. The difficulty arises due to all the dependent libraries that need to be installed. Some of these can usually be found in the package manager that comes with your system (apt, macports etc..) but some will have to be installed by hand. In general the recipe for installing *calin* by source will depend on what system you have, instructions are given below for XXXXXX. Nonetheless there are certain advantages of installing from source, which are discussed below.
 
-In the future it may be possible to combine the ease of installation of Docker with the flexibility of having a non-containerised installation that comes from installing from source (perhaps using conda or something like that), but I haven't developed this yet - if anyone wants to do so, please let me know.
+In the future it may be possible to combine the ease of installation of Docker with the flexibility of having a non-containerised installation that comes from installing from source (perhaps using RPM, conda or something like that), but I haven't developed this yet - if anyone wants to do so, please let me know.
 
 ## Installing using Docker
 
@@ -14,3 +14,18 @@ Installing with Docker is incredibly easy.
 
 ## Installing from source
 
+
+### Mac using macports
+
+````sh
+port install cmake python34 py34-scipy py34-notebook sqlite3 \
+  fftw-3 protobuf3-cpp gsl swig
+````
+
+````sh
+mkdir mybuild
+cd mybuild
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/local ..
+make -j4
+make  install
+````
