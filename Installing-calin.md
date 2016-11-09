@@ -15,17 +15,25 @@ Installing with Docker is incredibly easy.
 ## Installing from source
 
 
-### Mac using macports
+### MacOS Sierra using macports
 
+1. Install required packages from MacPorts.
 ````sh
 port install cmake python34 py34-scipy py34-notebook sqlite3 \
   fftw-3 protobuf3-cpp gsl swig
 ````
 
+2. Download and install the CTA CamerasToACTL package. This step is optional;
+skipping it will mean __calin__ will not be able to read CTA ZFits data. This can be downloaded from the CTA SVN repository (under ???) or from a private GitHub repository (email me for access).
 ````sh
 mkdir mybuild
 cd mybuild
 cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/local ..
 make -j4
 make  install
+````
+
+3. Download and install GEANT-4. This step is optional and is only useful if you want to do shower simulations with __calin__.
+````sh
+insert instructions here
 ````
