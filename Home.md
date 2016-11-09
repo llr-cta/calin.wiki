@@ -2,5 +2,5 @@
 
 Welcome to the calin wiki!
 
-* [Installing calin](Installation)
+* [Installing calin]
 * [Python Protobuf Interface](Python Protobuf interface)
