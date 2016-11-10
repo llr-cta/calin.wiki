@@ -35,5 +35,12 @@ make  install
 
 3. Download and install GEANT-4. This step is optional and is only useful if you want to do shower simulations with __calin__.
 ````sh
-insert instructions here
+wget http://geant4.cern.ch/support/source/geant4.10.02.p02.tar.gz
+tar zxvf geant4.10.02.p02.tar.gz
+cd geant4.10.02.p02
+mkdir mybuild
+cd mybuild
+cmake -DGEANT4_INSTALL_DATA=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
+make -j5
+sudo make install
 ````
