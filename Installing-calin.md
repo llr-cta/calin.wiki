@@ -20,7 +20,7 @@ Installing with Docker is incredibly easy.
 1. Install required packages from MacPorts.
 ````sh
 port install cmake python34 py34-scipy py34-notebook sqlite3 \
-  fftw-3 protobuf3-cpp gsl swig
+  py34-matplotlib fftw-3 protobuf3-cpp gsl swig
 ````
 
 2. Download and install the CTA CamerasToACTL package. This step is optional;
