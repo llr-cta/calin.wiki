@@ -1,4 +1,4 @@
-As with many things in life, there is more than one way to start using *calin* on your machine : the easy way, and the hard way. The easy way is to install a pre-built image that runs under [Docker](https://www.docker.com/), a containerisation (or light-weight virtualisation) platform. The *calin* Docker image contains all the libraries that it needs to run, so installation is as easy as [installing Docker on your system](https://www.docker.com/products/docker) (Linux, Mac, Windows) then downloading (or "pull"ing) the *calin* image.
+There is more than one way to start using *calin* on your machine : the easy way, and the hard way. The easy way is to install a pre-built image that runs under [Docker](https://www.docker.com/), a containerisation (or light-weight virtualisation) platform. The *calin* Docker image contains all the libraries that it needs to run, so installation is as easy as [installing Docker on your system](https://www.docker.com/products/docker) (Linux, Mac, Windows) then downloading (or "pull"ing) the *calin* image.
 
 The hard way to do the installation is to get the *calin* source code from github and compile it. The difficulty arises due to all the dependent libraries that need to be installed. Some of these can usually be found in the package manager that comes with your system (apt, macports etc..) but some will have to be installed by hand. In general the recipe for installing *calin* by source will depend on what system you have, instructions are given below for XXXXXX. Nonetheless there are certain advantages of installing from source, which are discussed below.
 
@@ -18,29 +18,32 @@ Installing with Docker is incredibly easy.
 ### MacOS Sierra using macports
 
 1. Install required packages from MacPorts.
-````sh
-port install cmake python34 py34-scipy py34-notebook sqlite3 \
-  py34-matplotlib fftw-3 protobuf3-cpp gsl swig
-````
+
+    ````sh
+    port install cmake python34 py34-scipy py34-notebook sqlite3 \
+      py34-matplotlib fftw-3 protobuf3-cpp gsl swig
+    ````
 
 2. Download and install the CTA CamerasToACTL package. This step is optional;
 skipping it will mean __calin__ will not be able to read CTA ZFits data. This can be downloaded from the CTA SVN repository (under ???) or from a private GitHub repository (email me for access).
-````sh
-mkdir mybuild
-cd mybuild
-cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/local ..
-make -j4
-make  install
-````
+
+    ````sh
+    mkdir mybuild
+    cd mybuild
+    cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/local ..
+    make -j4
+    make  install
+    ````
 
 3. Download and install GEANT-4. This step is optional and is only useful if you want to do shower simulations with __calin__.
-````sh
-wget http://geant4.cern.ch/support/source/geant4.10.02.p02.tar.gz
-tar zxvf geant4.10.02.p02.tar.gz
-cd geant4.10.02.p02
-mkdir mybuild
-cd mybuild
-cmake -DGEANT4_INSTALL_DATA=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
-make -j5
-sudo make install
-````
+
+    ````sh
+    wget http://geant4.cern.ch/support/source/geant4.10.02.p02.tar.gz
+    tar zxvf geant4.10.02.p02.tar.gz
+    cd geant4.10.02.p02
+    mkdir mybuild
+    cd mybuild
+    cmake -DGEANT4_INSTALL_DATA=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
+    make -j5
+    sudo make install
+    ````
