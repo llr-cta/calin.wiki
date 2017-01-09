@@ -42,3 +42,5 @@ I have tested this on MacOS 10.11.6 with Docker 1.12.0-a, and under Ubuntu. In p
     * Ad hoc clipping at 4000PE enable/disable
 
     [[assets/jupyter_sim_ui.png]]
+
+7. Press "Run Simulation" to generate an event. This can be quite slow, especially at high energies.
