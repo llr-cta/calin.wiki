@@ -34,7 +34,7 @@ I have tested this on MacOS 10.11.6 with Docker 1.12.0-a, and under Ubuntu. In p
 6. Use the simple interface at the bottom of the notebook to generate events by specifying the desired parameters of:
 
     * Particle type (gamma ray, proton, electron or muon)
-    * Energy, specified as log10 of energy in GeV between 100GeV (=2) and 100TeV (=5)
+    * Energy, specified as log10 of energy in GeV between 10GeV (=1) and 100TeV (=5) with resolution of 16 steps/decade
     * Impact point with respect to telescope : distance and polar angle
     * Direction of propagation of primary : off-axis angle and polar angle
     * NSB rate in mean PE per channel per event
