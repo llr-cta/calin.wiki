@@ -27,6 +27,14 @@ I have tested this on MacOS 10.11.6 with Docker 1.12.0-a, and under Ubuntu. In p
 
 4. Click on `toy event simulation for mst nectarcam.ipynb` to open the simulation notebook and (automatically) start a Python kernel to run the code.
 
-5. Run the code by clicking on the `Cells -> Run All` menu option.
+5. Run the notebook code by clicking on the `Cells -> Run All` menu option, as illustrated below.
 
     [[assets/jupyter_cells_runall.png]]
+
+6. Use the simple interface at the bottom of the notebook to generate events by specifying the desired parameters of:
+
+    * Particle type (gamma ray, proton, electron or muon)
+    * Energy, specified as log10 of energy in GeV between 100GeV (=2) and 100TeV (=5)
+    * Impact point with respect to telescope : distance and polar angle
+    * Direction of propagation of primary : off-axis angle and polar angle
+
