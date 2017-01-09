@@ -29,4 +29,4 @@ I have tested this on MacOS 10.11.6 with Docker 1.12.0-a, and under Ubuntu. In p
 
 5. Run the code by clicking on the `Cells -> Run All` menu option.
 
-    ![calin logo](https://raw.githubusercontent.com/llr-cta/calin.wiki/master/assets/jupyter_cells_runall.png)
+    ![Jupyter cells run all](https://raw.githubusercontent.com/llr-cta/calin/wiki/master/assets/jupyter_cells_runall.png)
