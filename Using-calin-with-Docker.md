@@ -43,4 +43,4 @@ I have tested this on MacOS 10.11.6 with Docker 1.12.0-a, and under Ubuntu. In p
 
     [[assets/jupyter_sim_ui.png]]
 
-7. Press "Run Simulation" to generate an event. This can be quite slow at high energies.
+7. Press "Run Simulation" to generate an event. This can be quite slow at high energies. The image will be written to `/CTA/event.pdf` if the directory `/CTA` was been mounted in step 2, and will also be visible on the host filesystem.
