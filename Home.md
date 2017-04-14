@@ -2,6 +2,6 @@
 
 Welcome to the calin wiki!
 
-* [Installing calin](Installing calin)
-* [Using calin with Docker](Using calin with Docker)
-* [Python Protobuf Interface](Python Protobuf interface)
+* [Installing calin](Installing-calin)
+* [Using calin with Docker](Using-calin-with-Docker)
+* [Python Protobuf Interface](Python-Protobuf-interface)
