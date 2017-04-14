@@ -1,6 +1,6 @@
 * [Home](Home)
-* [Installing calin](Installing calin)
-* [Using calin with Docker](Using calin with Docker)
+* [Installing calin](Installing-calin)
+* [Using calin with Docker](Using-calin-with-Docker)
 * [Python Protobuf interface](Python Protobuf interface)
   * [Packages](Python Protobuf interface#packages)
   * [Enums](Python Protobuf interface#enumerations)
