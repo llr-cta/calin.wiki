@@ -24,7 +24,7 @@ Installing with Docker is incredibly easy.
       py34-matplotlib fftw-3 wget gsl swig
     ````
 
-2. Download and install the Google protobuf3 package (the version that comes with macports seems not to work)
+2. Download and install the Google protobuf3 package; as of April 2017 the package that comes with macports __protobuf3-cpp__ __v3.0.0__ does not work well with Sierra, it generates a huge number of warnings. If this version is eventually upgraded by macports it could be installed and this step could be skipped.
 
     ````sh
     wget https://github.com/google/protobuf/releases/download/v3.2.0/protobuf-cpp-3.2.0.tar.gz
