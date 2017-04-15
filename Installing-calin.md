@@ -21,10 +21,21 @@ Installing with Docker is incredibly easy.
 
     ````sh
     port install cmake python34 py34-scipy py34-notebook sqlite3 \
-      py34-matplotlib fftw-3 protobuf3-cpp gsl swig
+      py34-matplotlib fftw-3 wget gsl swig
     ````
 
-2. Download and install the CTA CamerasToACTL package. This step is optional;
+2. Download and install the Google protobuf3 package (the version that comes with macports seems not to work)
+
+    ````sh
+    wget https://github.com/google/protobuf/releases/download/v3.2.0/protobuf-cpp-3.2.0.tar.gz
+    tar zxvf protobuf-cpp-3.2.0.tar.gz
+    cd protobuf-3.2.0
+    ./configure --prefix=/usr/local/
+    make -j5
+    sudo make install
+    ````
+
+3. Download and install the CTA CamerasToACTL package. This step is optional;
 skipping it will mean __calin__ will not be able to read CTA ZFits data. This can be downloaded from the CTA SVN repository (under ???) or from a private GitHub repository (email me for access).
 
     ````sh
@@ -35,7 +46,7 @@ skipping it will mean __calin__ will not be able to read CTA ZFits data. This ca
     make  install
     ````
 
-3. Download and install GEANT-4. This step is optional and is only useful if you want to do shower simulations with __calin__.
+4. Download and install GEANT-4. This step is optional and is only useful if you want to do shower simulations with __calin__.
 
     ````sh
     wget http://geant4.cern.ch/support/source/geant4.10.02.p02.tar.gz
