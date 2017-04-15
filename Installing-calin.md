@@ -10,7 +10,7 @@ Installing with Docker is incredibly easy.
 
 1. [Install Docker on your system](https://www.docker.com/products/docker), assuming you have the rights to do this. Personally I have tested this on MacOS 10.11.6 with Docker 1.12.0-a, and I am confident that it should work under Linux since Docker is native to Linux.
 2. Get the *calin* image for Docker by running : `docker pull llrcta/calin`
-3. Run *calin* inside Docker to do something useful, for example [analyse a single photo-electron run](Using calin with Docker#SPE).
+3. Run *calin* inside Docker to do something useful, for example [analyse a single photo-electron run](Using-calin-with-Docker#SPE).
 
 ## Installing from source
 
