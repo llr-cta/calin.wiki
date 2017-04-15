@@ -62,7 +62,7 @@ skipping it will mean __calin__ will not be able to read CTA ZFits data. This ca
 5. Clone the __calin__ Github repository and build it.
 
     ````sh
-    git clone https://github.com/sfegan/calin.git
+    git clone https://github.com/llr-cta/calin.git
     cd calin
     mkdir mybuild
     cd mybuild
