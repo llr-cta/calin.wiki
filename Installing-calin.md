@@ -59,4 +59,17 @@ skipping it will mean __calin__ will not be able to read CTA ZFits data. This ca
     sudo make install
     ````
 
-4. To be continued...
+5. Clone the __calin__ Github repository and build it.
+
+    ````sh
+    git clone https://github.com/sfegan/calin.git
+    cd calin
+    mkdir mybuild
+    cd mybuild
+    bash ../configure_macports.sh
+    make -j5
+    make install
+    ````
+
+6. Enjoy!
+
