@@ -14,6 +14,26 @@ Installing with Docker is incredibly easy.
 
 ## Installing from source
 
+### Build using Docker
+
+In some cases you may wish (or need) to build *calin* from source but may not wish to invest the time in building all the support libraries. For example if you normally use Docker to run the code but you wish to change or customise the code or there may be some problems running the binary on Docker (e.g., older CPU not supported by Docker binary). One option is clone the *calin* source from GitHub and use Docker to build it into a private container.
+
+1. [Install Docker on your system](https://www.docker.com/products/docker), as described above.
+
+2. Clone the *calin* Github repository and build it.
+
+    ````sh
+    git clone https://github.com/llr-cta/calin.git
+    cd calin
+    ````
+
+3. Build *calin* into a private container using Docker.
+
+    ````sh
+    docker build . --tag calin:test
+    ````
+
+    This will take a while and will eventually build a container ````calin:test```` on your machine which you can use. To test it you can [try some of the examples](Using-calin-with-Docker), replacing ````llrcta/calin:latest```` by ````calin:test```` everywhere in the instructions.
 
 ### MacOS Sierra using macports
 
@@ -36,7 +56,7 @@ Installing with Docker is incredibly easy.
     ````
 
 3. Download and install the CTA CamerasToACTL package. This step is optional;
-skipping it will mean __calin__ will not be able to read CTA ZFits data. This can be downloaded from the CTA SVN repository (under ???) or from a private GitHub repository (email me for access).
+skipping it will mean *calin* will not be able to read CTA ZFits data. This can be downloaded from the CTA SVN repository (under ???) or from a private GitHub repository (email me for access).
 
     ````sh
     mkdir mybuild
@@ -46,7 +66,7 @@ skipping it will mean __calin__ will not be able to read CTA ZFits data. This ca
     make  install
     ````
 
-4. Download and install GEANT-4. This step is optional and is only useful if you want to do shower simulations with __calin__.
+4. Download and install GEANT-4. This step is optional and is only useful if you want to do shower simulations with *calin*.
 
     ````sh
     wget http://geant4.cern.ch/support/source/geant4.10.02.p02.tar.gz
@@ -59,7 +79,7 @@ skipping it will mean __calin__ will not be able to read CTA ZFits data. This ca
     sudo make install
     ````
 
-5. Clone the __calin__ Github repository and build it.
+5. Clone the *calin* Github repository and build it.
 
     ````sh
     git clone https://github.com/llr-cta/calin.git
