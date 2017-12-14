@@ -35,13 +35,48 @@ In some cases you may wish (or need) to build *calin* from source but may not wi
 
     This will take a while and will eventually build a container ````calin:test```` on your machine which you can use. To test it you can [try some of the examples](Using-calin-with-Docker), replacing ````llrcta/calin:latest```` by ````calin:test```` everywhere in the instructions.
 
-### MacOS Sierra using macports
+### MacOS *High Sierra* using MacPorts
+
+With *High Sierra* I recommend installing Geant4 and protobuf3 through MacPorts, which simplifies the installation procedure significantly over that given below for *Sierra*. I also recommend updating from Python 3.4 to 3.6, although you can choose either.
+
+1. Install required packages from MacPorts.
+
+    ````sh
+    port install cmake python36 py36-scipy py36-notebook sqlite3 py36-matplotlib fftw-3 wget gsl swig protobuf3-cpp geant4 xercesc3 
+    ````
+
+2. Download and install the CTA CamerasToACTL package. This step is optional;
+skipping it will mean *calin* will not be able to read CTA ZFits data. This can be downloaded from the CTA SVN repository (under ???) or from a private GitHub repository (email me for access).
+
+    ````sh
+    mkdir mybuild
+    cd mybuild
+    cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/local ..
+    make -j4
+    make  install
+    ````
+
+3. Clone the *calin* Github repository and build it.
+
+    ````sh
+    git clone https://github.com/llr-cta/calin.git
+    cd calin
+    mkdir mybuild
+    cd mybuild
+    bash ../configure_macports.sh
+    make -j5
+    make install
+    ````
+
+4. Enjoy!
+
+### MacOS *Sierra* using macports
 
 1. Install required packages from MacPorts.
 
     ````sh
     port install cmake python34 py34-scipy py34-notebook sqlite3 \
-      py34-matplotlib fftw-3 wget gsl swig
+      py34-matplotlib fftw-3 wget gsl swig xerces3
     ````
 
 2. Download and install the Google protobuf3 package; as of April 2017 the package that comes with macports __protobuf3-cpp__ __(v3.0.0)__ does not work well with Sierra, it generates a huge number of warnings. If this version is eventually upgraded by macports it could be installed and this step could be skipped.
