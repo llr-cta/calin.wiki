@@ -42,7 +42,8 @@ With *High Sierra* I recommend installing Geant4 and protobuf3 through MacPorts,
 1. Install required packages from MacPorts.
 
     ````sh
-    port install cmake python36 py36-scipy py36-notebook sqlite3 py36-matplotlib fftw-3 wget gsl swig protobuf3-cpp geant4 xercesc3 
+    port install cmake python36 py36-scipy py36-notebook sqlite3 \
+      py36-matplotlib fftw-3 wget gsl swig protobuf3-cpp geant4 xercesc3 
     ````
 
 2. Download and install the CTA CamerasToACTL package. This step is optional;
