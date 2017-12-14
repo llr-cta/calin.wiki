@@ -64,7 +64,7 @@ skipping it will mean *calin* will not be able to read CTA ZFits data. This can 
     cd calin
     mkdir mybuild
     cd mybuild
-    bash ../configure_macports.sh
+    bash ../configure_macports_py36.sh
     make -j5
     make install
     ````
