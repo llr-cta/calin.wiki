@@ -77,7 +77,7 @@ skipping it will mean *calin* will not be able to read CTA ZFits data. This can 
 
     ````sh
     port install cmake python34 py34-scipy py34-notebook sqlite3 \
-      py34-matplotlib fftw-3fftw-3-single wget gsl swig xerces3
+      py34-matplotlib fftw-3 fftw-3-single wget gsl swig xerces3
     ````
 
 2. Download and install the Google protobuf3 package; as of April 2017 the package that comes with macports __protobuf3-cpp__ __(v3.0.0)__ does not work well with Sierra, it generates a huge number of warnings. If this version is eventually upgraded by macports it could be installed and this step could be skipped.
