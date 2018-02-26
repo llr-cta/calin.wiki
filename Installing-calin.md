@@ -43,7 +43,7 @@ With *High Sierra* I recommend installing Geant4 and protobuf3 through MacPorts,
 
     ````sh
     port install cmake python36 py36-scipy py36-notebook sqlite3 \
-      py36-matplotlib fftw-3 wget gsl swig protobuf3-cpp geant4 xercesc3 
+      py36-matplotlib fftw-3 fftw-3-single wget gsl swig protobuf3-cpp geant4 xercesc3 
     ````
 
 2. Download and install the CTA CamerasToACTL package. This step is optional;
@@ -77,7 +77,7 @@ skipping it will mean *calin* will not be able to read CTA ZFits data. This can 
 
     ````sh
     port install cmake python34 py34-scipy py34-notebook sqlite3 \
-      py34-matplotlib fftw-3 wget gsl swig xerces3
+      py34-matplotlib fftw-3fftw-3-single wget gsl swig xerces3
     ````
 
 2. Download and install the Google protobuf3 package; as of April 2017 the package that comes with macports __protobuf3-cpp__ __(v3.0.0)__ does not work well with Sierra, it generates a huge number of warnings. If this version is eventually upgraded by macports it could be installed and this step could be skipped.
