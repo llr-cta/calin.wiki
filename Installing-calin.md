@@ -35,6 +35,39 @@ In some cases you may wish (or need) to build *calin* from source but may not wi
 
     This will take a while and will eventually build a container ````calin:test```` on your machine which you can use. To test it you can [try some of the examples](Using-calin-with-Docker), replacing ````llrcta/calin:latest```` by ````calin:test```` everywhere in the instructions.
 
+### MacOS 10.15 *Catalina* using MacPorts (tested 2020-01-06)
+
+1. Install required packages from MacPorts.
+
+    ````sh
+    port install cmake python37 py37-scipy py37-notebook sqlite3 \
+      py37-matplotlib fftw-3 fftw-3-single wget gsl swig3 swig3-python protobuf3-cpp geant4 xercesc3 
+    ````
+2. Download and install the CTA CamerasToACTL package. This step is optional;
+skipping it will mean *calin* will not be able to read CTA ZFits data. A slightly modified version, which works under MacOS, can be downloaded from a private GitHub repository (email me for access).
+
+    ````sh
+    mkdir mybuild
+    cd mybuild
+    cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$HOME/local ..
+    make -j4
+    make  install
+    ````
+
+3. Clone the *calin* Github repository and build it.
+
+    ````sh
+    git clone https://github.com/llr-cta/calin.git
+    cd calin
+    mkdir mybuild
+    cd mybuild
+    bash ../configure_macports_py37.sh
+    make -j5
+    make install
+    ````
+
+4. Enjoy!
+
 ### MacOS *High Sierra* using MacPorts
 
 With *High Sierra* I recommend installing Geant4 and protobuf3 through MacPorts, which simplifies the installation procedure significantly over that given below for *Sierra*. I also recommend updating from Python 3.4 to 3.6, although you can choose either.
