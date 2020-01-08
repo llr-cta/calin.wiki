@@ -41,7 +41,8 @@ In some cases you may wish (or need) to build *calin* from source but may not wi
 
     ````sh
     port install cmake python37 py37-scipy py37-notebook sqlite3 \
-      py37-matplotlib fftw-3 fftw-3-single wget gsl swig3 swig3-python protobuf3-cpp geant4 xercesc3 
+      py37-matplotlib fftw-3 fftw-3-single wget gsl \
+      swig3 swig3-python protobuf3-cpp geant4 xercesc3 
     ````
 2. Download and install the CTA CamerasToACTL package. This step is optional;
 skipping it will mean *calin* will not be able to read CTA ZFits data. A slightly modified version, which works under MacOS, can be downloaded from a private GitHub repository (email me for access).
